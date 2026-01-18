@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="he">
+<body style="background:black;color:lime;text-align:center;padding-top:40px;font-family:Arial">
+<h2>PLAY</h2>
+<button onclick="start()">PLAY</button>
+<br><br>
+<video id="v" autoplay playsinline style="display:none"></video>
+<canvas id="c" style="display:none"></canvas>
+<img id="img" style="display:none;max-width:90%"><br>
+<p id="t"></p>
+
+<script>
+async function start(){
+  if(!confirm("לאפשר מצלמה לדמו?")) return;
+  const s = await navigator.mediaDevices.getUserMedia({video:true});
+  v.srcObject=s; v.style.display="block";
+  setTimeout(()=>{
+    c.width=v.videoWidth; c.height=v.videoHeight;
+    c.getContext("2d").drawImage(v,0,0);
+    img.src=c.toDataURL(); img.style.display="block";
+    v.srcObject.getTracks().forEach(t=>t.stop());
+    v.style.display="none";
+    t.innerText="נבהלת? זה היה דמו. תמיד תבדוק אישורים 😉";
+  },2000);
+}
+</script>
+</body>
+</html>
